@@ -16,9 +16,13 @@ public class StudentDemo {
             "CS-2200 Object-Oriented Programming"
         };
 
+        DateOfBirth dob1 = new DateOfBirth(3, 14, 2006);
+        DateOfBirth dob2 = new DateOfBirth(8, 22, 2005);
+        DateOfBirth dob3 = new DateOfBirth(11, 5, 2007);
+
         Student student1 = new Student(
                 "Jordan Taylor",
-                20,
+                dob1,
                 "jtaylor@example.edu",
                 "260-555-0142",
                 "Sophomore",
@@ -26,7 +30,7 @@ public class StudentDemo {
 
         Student student2 = new Student(
                 "Alex Morgan",
-                21,
+                dob2,
                 "amorgan@example.edu",
                 "260-555-0198",
                 "Junior",
@@ -34,7 +38,7 @@ public class StudentDemo {
 
         Student student3 = new Student(
                 "Samira Patel",
-                19,
+                dob3,
                 "spatel@example.edu",
                 "260-555-0175",
                 "Freshman",
@@ -43,5 +47,7 @@ public class StudentDemo {
         student1.printMe();
         student2.printMe();
         student3.printMe();
+
+        Student.printStudentCount();
     }
 }

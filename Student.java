@@ -2,9 +2,10 @@ import java.util.Arrays;
 
 public class Student {
     public static final int MAX_COURSES = 6;
+    private static int studentCount = 0;
 
     private final String name;
-    private int age;
+    private DateOfBirth dateOfBirth;
     private String email;
     private String phoneNumber;
     private String stage;
@@ -13,11 +14,14 @@ public class Student {
 
     public Student(
             String name,
-            int age,
+            DateOfBirth dateOfBirth,
             String email,
             String phoneNumber,
             String stage,
             String[] coursesToRegister) {
+        if (dateOfBirth == null) {
+            throw new IllegalArgumentException("Date of birth cannot be null.");
+        }
         if (coursesToRegister == null) {
             throw new IllegalArgumentException("Registered courses array cannot be null.");
         }
@@ -27,7 +31,7 @@ public class Student {
         }
 
         this.name = name;
-        this.age = age;
+        this.dateOfBirth = dateOfBirth;
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.stage = stage;
@@ -37,15 +41,25 @@ public class Student {
             this.registeredCourses[i] = coursesToRegister[i];
         }
         this.courseCount = coursesToRegister.length;
+
+        studentCount++;
+    }
+
+    public static int getStudentCount() {
+        return studentCount;
+    }
+
+    public static void printStudentCount() {
+        System.out.println("Total Students Created: " + studentCount);
     }
 
     public void printMe() {
         System.out.println("========================================");
-        System.out.println("Name:         " + name);
-        System.out.println("Age:          " + age);
-        System.out.println("Email:        " + email);
-        System.out.println("Phone:        " + phoneNumber);
-        System.out.println("Stage:        " + stage);
+        System.out.println("Name:          " + name);
+        System.out.println("Date of Birth: " + dateOfBirth.toFormattedString());
+        System.out.println("Email:         " + email);
+        System.out.println("Phone:         " + phoneNumber);
+        System.out.println("Stage:         " + stage);
         System.out.println("Courses (" + courseCount + "/" + MAX_COURSES + "):");
 
         if (courseCount == 0) {
@@ -62,8 +76,15 @@ public class Student {
         return name;
     }
 
-    public int getAge() {
-        return age;
+    public DateOfBirth getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(DateOfBirth dateOfBirth) {
+        if (dateOfBirth == null) {
+            throw new IllegalArgumentException("Date of birth cannot be null.");
+        }
+        this.dateOfBirth = dateOfBirth;
     }
 
     public String getEmail() {
